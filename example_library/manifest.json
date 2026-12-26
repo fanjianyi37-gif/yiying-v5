@@ -1,0 +1,728 @@
+{
+  "apparel": [
+    {
+      "file": "75a9d1.mp4",
+      "view": "缝纫机、布料与人物",
+      "fact": "我在缝纫机前，扶着这块蓝布",
+      "motion": true,
+      "topic": "founder",
+      "role": 0,
+      "person": "owner",
+      "sha256": "209b1645314dd853a3f541d537299b4ee1ae375562b5943f636575d2134af3e3"
+    },
+    {
+      "file": "4b885bc87c.mp4",
+      "view": "门前两只手交接同一把钥匙",
+      "fact": "后来，我在店门口接过一把钥匙",
+      "motion": true,
+      "topic": "founder",
+      "role": 1,
+      "person": "owner",
+      "sha256": "4b885bc87c0b2936180d6fbe138ed2c5966ebd316a004f262436d754aa017abb"
+    },
+    {
+      "file": "191b6508a5.mp4",
+      "view": "缝衣人物在店里把衣架移开，整理陈列",
+      "fact": "现在，衣架上的衣服由我来整理",
+      "motion": true,
+      "topic": "founder",
+      "role": 2,
+      "person": "owner",
+      "sha256": "191b6508a505395aebb3043431dff8fc720beec5ce78cc72256e77821ba3678c"
+    },
+    {
+      "file": "419edf.mp4",
+      "view": "蓝衬衫正面与胸袋",
+      "fact": "浅蓝衬衫，一边有胸袋",
+      "motion": false,
+      "topic": "try",
+      "role": 0,
+      "person": "owner",
+      "sha256": "07f6eb8c38cb8c34493bf0ef83e1bacab5e790e6766b72b3aa7f09fcbb109e16"
+    },
+    {
+      "file": "c592bf.mp4",
+      "view": "蓝衬衫人物抬手",
+      "fact": "抬手时，袖口跟着手腕往上移",
+      "motion": true,
+      "topic": "try",
+      "role": 1,
+      "person": "owner",
+      "sha256": "782a99a472d384b19ebd3f2a9f317ef2612f1a49aae42ce2ae2d05e6e1bd0260"
+    },
+    {
+      "file": "d8315c.mp4",
+      "view": "袖口浅色纽扣近景",
+      "fact": "再看袖口的浅色扣子和缝线",
+      "motion": false,
+      "topic": "try",
+      "role": 2,
+      "person": "none",
+      "sha256": "704a695a1f288c751afb7ebb390ad1269b9d155712810e93f7a69ae20eb8abe9"
+    },
+    {
+      "topic": "routine",
+      "role": 0,
+      "file": "b5a43810.mp4",
+      "view": "沿街窗前的卷帘门向上收起",
+      "fact": "先把门口的卷帘门升起来",
+      "motion": true,
+      "person": "none",
+      "sha256": "c0352aa6e911612d5f8d102d5fe037133dc6ff1c0df146a046f217ed3fa46b9b"
+    },
+    {
+      "topic": "routine",
+      "role": 1,
+      "file": "1a07ffe1.mp4",
+      "view": "手按墙面开关，吊灯点亮",
+      "fact": "按下开关，店里的吊灯亮了",
+      "motion": true,
+      "person": "owner",
+      "sha256": "161d254a8db960816f82374b1e9ec0a234e6bbdb9cb3f67aad2b991ad0bc1059"
+    },
+    {
+      "topic": "routine",
+      "role": 2,
+      "file": "30b8e0d9.mp4",
+      "view": "一排衣架从集中到分开",
+      "fact": "把挤在一起的衣架分开挂好",
+      "motion": true,
+      "person": "owner",
+      "sha256": "c27201b807e2cb1aa9b5c19692edd7e559a162529d9bee7a67162388000e3239"
+    },
+    {
+      "topic": "tour",
+      "role": 0,
+      "file": "734dcfeb.mp4",
+      "view": "条纹遮篷下，橱窗右侧的门打开",
+      "fact": "正门就在橱窗右边",
+      "motion": true,
+      "person": "none",
+      "sha256": "759dcb647e3664181235dcc57e08f13178edfc19906c1dfbacc43c0731473430"
+    },
+    {
+      "topic": "tour",
+      "role": 1,
+      "file": "54046b03ec.mp4",
+      "view": "人物侧身向左，经过木架走向沙发",
+      "fact": "经过木架，往左边走",
+      "motion": true,
+      "person": "owner",
+      "sha256": "54046b03ec76ee189134461191179fff9b464cfac61ccf9cda3b44d424aebb82"
+    },
+    {
+      "topic": "tour",
+      "role": 2,
+      "file": "aee39278.mp4",
+      "view": "窗边沙发、矮桌与轻动的窗帘",
+      "fact": "靠窗的沙发是休息区",
+      "motion": true,
+      "person": "none",
+      "sha256": "7b0d4d7195386a9f234b8f24eee19c8ba0bd51937422464b0bc9a51c5ae91e3d"
+    },
+    {
+      "topic": "customer",
+      "role": 0,
+      "file": "e71879fa.mp4",
+      "view": "戴红帽的来访者带着卡片出现在门口",
+      "fact": "戴红帽的来访者带来一张明信片",
+      "motion": true,
+      "person": "guest",
+      "sha256": "7ad37f2d1e962bc9591899445811db0e38f81c4e88cecae453bbd0adda605ea2"
+    },
+    {
+      "topic": "customer",
+      "role": 1,
+      "file": "4dbe1643.mp4",
+      "view": "来访者展示绘有雪山和帆船的明信片",
+      "fact": "她给我看卡片上的雪山和帆船",
+      "motion": true,
+      "person": "guest",
+      "sha256": "226f05e4ffd5b5a113d78a5d74e6a9b8f3a53f4d76e592f57b7da3f805bfa74e"
+    },
+    {
+      "topic": "customer",
+      "role": 2,
+      "file": "39b2120b.mp4",
+      "view": "黄袖的手把同一张卡片钉到墙板",
+      "fact": "她把明信片钉在了留言板上",
+      "motion": true,
+      "person": "guest",
+      "sha256": "9220aa49cd48e58cb4d61018394a0ca74fd9c7a03456ce82dd36530994d006b2"
+    },
+    {
+      "topic": "care",
+      "role": 0,
+      "file": "6aa5e91f.mp4",
+      "view": "衣服内侧翻出带图案的白色小标",
+      "fact": "翻到衣服内侧，找侧缝旁的洗标",
+      "motion": true,
+      "person": "owner",
+      "sha256": "2932ee61b103ff18c4cdb5ab9dcacceec330498d34e4570d5f9fdd04b3d1578f"
+    },
+    {
+      "topic": "care",
+      "role": 1,
+      "file": "e25af98b.mp4",
+      "view": "手指移向标签上的波纹水盆符号",
+      "fact": "水洗项目看这个水盆图案",
+      "motion": true,
+      "person": "owner",
+      "sha256": "96eddb0f12711efd5d0ccab214a6a0411cc442f1ec4afa64503206a3bdcc9ac3"
+    },
+    {
+      "topic": "care",
+      "role": 2,
+      "file": "e9320184.mp4",
+      "view": "手指指向带竖线的方框图案",
+      "fact": "旁边方框里的竖线是晾晒标识",
+      "motion": true,
+      "person": "owner",
+      "sha256": "76669aca9bf3df41166648936cb1b1f14fb384eae327cc3a6b9e66e22fee2285"
+    },
+    {
+      "topic": "record",
+      "role": 0,
+      "file": "b61be867.mp4",
+      "view": "速写本记录原来靠右的木架，左窗前留空",
+      "fact": "调整前，窗边还空着",
+      "motion": true,
+      "person": "owner",
+      "sha256": "9c4bb60ff1aa87b53461cf986b0812a870d493bc3d3c60496024af874cc99176"
+    },
+    {
+      "topic": "record",
+      "role": 1,
+      "file": "a3517352.mp4",
+      "view": "同一木架从画面右侧移向左窗",
+      "fact": "我把木架往窗边挪了挪",
+      "motion": true,
+      "person": "owner",
+      "sha256": "0e8a0fbd0dec08deaf74815661b2ae52a9bffb5cecfe204219e4699bf121616b"
+    },
+    {
+      "topic": "record",
+      "role": 2,
+      "file": "c64fa9fa.mp4",
+      "view": "窗前木架与摊开的前后位置草图",
+      "fact": "我把木架前后的位置画在本子上",
+      "motion": true,
+      "person": "owner",
+      "sha256": "6534de146ad716a41b748c91f1c9c704052b3870fccad7f8decc02d51dfefc8c"
+    },
+    {
+      "topic": "pair",
+      "role": 0,
+      "file": "f10938df.mp4",
+      "view": "浅蓝长袖衬衫挂在单独的衣架上",
+      "fact": "上衣选了这件浅蓝衬衫",
+      "motion": true,
+      "person": "owner",
+      "sha256": "237a2c6f902d79c876dea9ec3cb0dbf79dae9450a03de6c8cb89719f7429c13d"
+    },
+    {
+      "topic": "pair",
+      "role": 1,
+      "file": "41cd009c.mp4",
+      "view": "米色直筒长裤单独挂在裤架上",
+      "fact": "下装配一条米色长裤",
+      "motion": true,
+      "person": "owner",
+      "sha256": "9cd7a8c200ef215602b467bd2b08b4aa7053f26f766a4d3ef4ffe3f3a2947cec"
+    },
+    {
+      "topic": "pair",
+      "role": 2,
+      "file": "c6105116.mp4",
+      "view": "同一人物穿上浅蓝衬衫和米色长裤的全身正面",
+      "fact": "合起来看下摆和裤脚",
+      "motion": true,
+      "person": "owner",
+      "sha256": "974b2fe31d710763d5906d20ae8afecf9fe4451ddb8a8d2c9f1d3d7f51ef5574"
+    },
+    {
+      "topic": "history",
+      "role": 0,
+      "file": "47064307.mp4",
+      "view": "桌上有店面草图，手中交接着钥匙",
+      "fact": "小店的草图旁，我接过一把钥匙",
+      "motion": true,
+      "person": "owner",
+      "sha256": "000053da67fbef2bf263895d848c37fa8b9ca55110c29863993a5522624cd801"
+    },
+    {
+      "topic": "history",
+      "role": 1,
+      "file": "b763ae08.mp4",
+      "view": "滚筒把浅色墙面刷成绿色",
+      "fact": "我用滚筒给小店的墙刷了漆",
+      "motion": true,
+      "person": "owner",
+      "sha256": "87dd3b3cfdac1f7273e2a4a2c06c6f9922844e4f19b47bd01479c525ced512f6"
+    },
+    {
+      "topic": "history",
+      "role": 2,
+      "file": "d99e78ea.mp4",
+      "view": "门前挂起带衣架图案的木招牌",
+      "fact": "门口挂起了衣架图案的招牌",
+      "motion": true,
+      "person": "owner",
+      "sha256": "bc906546c31e5fea6d76988cc9e82f9e217376565cce20881fb640b17aba115f"
+    },
+    {
+      "topic": "details",
+      "role": 0,
+      "file": "1b4f9f79.mp4",
+      "view": "平铺的浅蓝长袖衬衫正面",
+      "fact": "先看这件浅蓝长袖衬衫的全貌",
+      "motion": true,
+      "person": "owner",
+      "sha256": "93725308e2af8caa08dee026e207410ed7226c52bebbb7e94463263d99ac045b"
+    },
+    {
+      "topic": "details",
+      "role": 1,
+      "file": "8682329b.mp4",
+      "view": "手指沿单侧胸袋底部尖角移动",
+      "fact": "胸前的口袋下沿收成一个小尖角",
+      "motion": true,
+      "person": "owner",
+      "sha256": "550855862ccee0fbbfcf2248c3b4ea3da3f06edd053d99daa1eaa13f9e1f8cbb"
+    },
+    {
+      "topic": "details",
+      "role": 2,
+      "file": "eb0317b8.mp4",
+      "view": "肩部旁有吊牌，软尺从肩缝向袖口展开",
+      "fact": "量袖长，从肩缝量到袖口边",
+      "motion": true,
+      "person": "owner",
+      "sha256": "fedae303d7f0510f9627081454e3e2d3f05611392cf7ad3569bd669acce908e1"
+    }
+  ],
+  "food": [
+    {
+      "file": "868bc2.mp4",
+      "view": "番茄切片、鸡蛋与菜板",
+      "fact": "先切好番茄，备好鸡蛋",
+      "motion": true,
+      "topic": "food",
+      "role": 0,
+      "person": "none",
+      "sha256": "73c04a078d056b771abbc6fe0e3be7141bcfdbaf42dace809c6e83c66b7a5b08"
+    },
+    {
+      "file": "422fd6.mp4",
+      "view": "番茄落入炒蛋锅中",
+      "fact": "番茄入锅，和鸡蛋一起炒",
+      "motion": true,
+      "topic": "food",
+      "role": 1,
+      "person": "none",
+      "sha256": "f393ca63ff837aef03a3aa3400f12c27e9d40c8d5f28c169cf22ee0df73d4fdc"
+    },
+    {
+      "file": "ab5d89.mp4",
+      "view": "餐桌上的番茄炒蛋",
+      "fact": "炒好的番茄鸡蛋放在白盘里",
+      "motion": false,
+      "topic": "food",
+      "role": 2,
+      "person": "none",
+      "sha256": "de0732bf74fa7bbbedd4224138e7847066069c868e8dfaa1de65e61e277dcb34"
+    },
+    {
+      "topic": "owner",
+      "role": 0,
+      "file": "f647f99af8.mp4",
+      "view": "红发带、红围裙的人双手拿着番茄和鸡蛋，先后放到案板上并松手。",
+      "fact": "我把番茄和鸡蛋放在案板上",
+      "motion": true,
+      "person": "owner",
+      "sha256": "f647f99af8b6ba2e013bec032ad2c9caa255f9f136c430b6136acf94946c5d81"
+    },
+    {
+      "topic": "owner",
+      "role": 1,
+      "file": "1e8ab0214b.mp4",
+      "view": "同一装束的人扶着锅柄，用锅铲在灶台上翻动红色番茄和黄色炒蛋。",
+      "fact": "我用锅铲翻炒番茄和鸡蛋",
+      "motion": true,
+      "person": "owner",
+      "sha256": "1e8ab0214bb5f5f150456e32619c4838d45eead01ec85c2f261c2b349d26dfd2"
+    },
+    {
+      "topic": "owner",
+      "role": 2,
+      "file": "ddea225577.mp4",
+      "view": "同一装束的人双手端着盛有番茄炒蛋的白盘，走近有餐铃的出餐台，放盘后松手。",
+      "fact": "我把白盘端到出餐台上",
+      "motion": true,
+      "person": "owner",
+      "sha256": "ddea2255773f08fed5ff8e90a4b8a4b84aa5c3b321109cab4ef73e46f3c74d7e"
+    },
+    {
+      "topic": "opens",
+      "role": 0,
+      "file": "0b21b6d0.mp4",
+      "view": "门把手和手一起向左移动，露出店内柜台",
+      "fact": "进店先拉开玻璃门",
+      "motion": true,
+      "person": "owner",
+      "sha256": "41473744a2d11d9b112e14363d43e7bb2cc54bf2b6569e15f8f55e3057505848"
+    },
+    {
+      "topic": "opens",
+      "role": 1,
+      "file": "b8ec83f1.mp4",
+      "view": "手压着绿抹布来回擦台面",
+      "fact": "我把台面来回擦一遍",
+      "motion": true,
+      "person": "owner",
+      "sha256": "07ff7c283400380a77e4c265a4c6f2300cfc7ca0e05818b06a6e313432628a36"
+    },
+    {
+      "topic": "opens",
+      "role": 2,
+      "file": "d84d7d67.jpg",
+      "view": "台面上叠着碗，旁边是装好筷子的筷筒",
+      "fact": "开档用的碗筷也备好了",
+      "motion": false,
+      "person": "none",
+      "sha256": "fe505e5f6371b002adc702e851aebbc3ac05c1ac2003d2b18fda3d18be351007"
+    },
+    {
+      "topic": "space",
+      "role": 0,
+      "file": "723e750d.jpg",
+      "view": "红白条纹雨棚下的敞开门口，旁边挂着灯笼",
+      "fact": "红白雨棚下就是小店入口",
+      "motion": false,
+      "person": "none",
+      "sha256": "1ed3a8e3503550b36b12f307119905d91709d5f3a00d587d306fdecf58dd75b6"
+    },
+    {
+      "topic": "space",
+      "role": 1,
+      "file": "968f6d01.jpg",
+      "view": "店内左边柜台有收银机，右边是窗口",
+      "fact": "左边的柜台是点餐的地方",
+      "motion": false,
+      "person": "none",
+      "sha256": "09bf1e658663df828ea543c81a65a109c33d5a53a4d7e946e487923dc4e71adf"
+    },
+    {
+      "topic": "space",
+      "role": 2,
+      "file": "6733ccb0.jpg",
+      "view": "窗前的木桌、两张椅子和碗筷",
+      "fact": "靠窗有张双人桌",
+      "motion": false,
+      "person": "none",
+      "sha256": "89b1dc1516ed08b762c3626e6b152372821d728f4b28727014f745ac165b5f6b"
+    },
+    {
+      "topic": "ingredient",
+      "role": 0,
+      "file": "98ab5beb.jpg",
+      "view": "编筐里的整颗番茄，带绿色果蒂",
+      "fact": "筐里是做这道菜的番茄",
+      "motion": false,
+      "person": "none",
+      "sha256": "2ee67c5898284aa3991eadf8eaab2c582adca52178c8f3c717487d5de93054d2"
+    },
+    {
+      "topic": "ingredient",
+      "role": 1,
+      "file": "8dd4fcb3.jpg",
+      "view": "砧板上有整颗番茄、番茄切片和菜刀",
+      "fact": "番茄切成片，能看到里面的籽",
+      "motion": false,
+      "person": "none",
+      "sha256": "4f1e5d2fa416f17e4c698d9f6de1919889d75fe10ef44ce888210b763801802d"
+    },
+    {
+      "topic": "ingredient",
+      "role": 2,
+      "file": "474cd059.mp4",
+      "view": "木铲绕锅心移动，番茄片和鸡蛋在锅里移动",
+      "fact": "锅里是和鸡蛋一起炒的番茄片",
+      "motion": true,
+      "person": "none",
+      "sha256": "3c0e020101d37fc3f8b834f281035c15b824daa551578529fe449be60d924e13"
+    },
+    {
+      "topic": "special",
+      "role": 0,
+      "file": "e80279ad.jpg",
+      "view": "桌上有一盘番茄炒蛋、茶杯和筷子",
+      "fact": "今天这道是番茄炒蛋",
+      "motion": false,
+      "person": "none",
+      "sha256": "56b2b7202d65107630c60d0d16e3c101a5a9049bb2d85c659fe31eac68445698"
+    },
+    {
+      "topic": "special",
+      "role": 1,
+      "file": "1781ba72.jpg",
+      "view": "近看盘里的红番茄片、黄鸡蛋和葱花",
+      "fact": "红的是番茄片，黄的是鸡蛋",
+      "motion": false,
+      "person": "none",
+      "sha256": "64427758aba6825f7dda6a8874113875caad397ee066160c6d14eeaee7b8d36a"
+    },
+    {
+      "topic": "special",
+      "role": 2,
+      "file": "fda8f616.jpg",
+      "view": "托盘里有番茄炒蛋、米饭、茶杯和筷子",
+      "fact": "这一份配了一碗米饭",
+      "motion": false,
+      "person": "none",
+      "sha256": "d7cbe7af7dfc5f256c36e31c814e5bcb0dbc2f41c14981bd188f8df279c8f4af"
+    },
+    {
+      "topic": "order",
+      "role": 0,
+      "file": "6f609c84.jpg",
+      "view": "柜台的收银机、按铃和系红围裙的人",
+      "fact": "点餐就在收银机这边",
+      "motion": false,
+      "person": "owner",
+      "sha256": "78b1fa45b8a75b243f7f52f29cabccdc810edac65a876ec1bd6b2c144ed1f336"
+    },
+    {
+      "topic": "order",
+      "role": 1,
+      "file": "c2a5853f.jpg",
+      "view": "大小不同的两碗米饭并排放在桌上",
+      "fact": "米饭可以选小碗或大碗",
+      "motion": false,
+      "person": "none",
+      "sha256": "08ac0892460c7428f897578fcc3d7fd7294766443c75e1f17909194bec7489bd"
+    },
+    {
+      "topic": "order",
+      "role": 2,
+      "file": "857b58da.jpg",
+      "view": "出餐窗口前的托盘上有米饭和番茄炒蛋",
+      "fact": "点好后在这个窗口取餐",
+      "motion": false,
+      "person": "none",
+      "sha256": "57533f749ee57bd26e14524a3972e81534aa8d52f2d3b7e8e8e1fd8c418b0c5e"
+    }
+  ],
+  "factory": [
+    {
+      "file": "0f856cfd7d.mp4",
+      "view": "锯齿沿着切线往复，锯身移开后两块木板分开",
+      "fact": "沿着线把木板锯开",
+      "motion": true,
+      "topic": "factory",
+      "role": 0,
+      "person": "none",
+      "sha256": "0f856cfd7d88edc96a9d43d4010f74a6a5020f31502c51f425937071573247cb"
+    },
+    {
+      "file": "aec52d.mp4",
+      "view": "砂块在木板上移动",
+      "fact": "在板面上来回打磨",
+      "motion": true,
+      "topic": "factory",
+      "role": 1,
+      "person": "none",
+      "sha256": "4904ec06890eadd1a29fec0a7b6db44d4c42f6065143dbdd51574043a2e20ed6"
+    },
+    {
+      "file": "def2e9.mp4",
+      "view": "卡尺夹爪靠拢板边",
+      "fact": "最后用卡尺核对板宽",
+      "motion": true,
+      "topic": "factory",
+      "role": 2,
+      "person": "none",
+      "sha256": "8377154c4b42034cfd696b4dbdfd7e672cf159fbdcf3fd6820c69d58c2a90445"
+    },
+    {
+      "topic": "owner",
+      "role": 0,
+      "file": "67fd8bec.jpg",
+      "view": "戴护目镜的人在木板后方，背后挂着手锯",
+      "fact": "我戴着护目镜，身后是工具架",
+      "motion": false,
+      "person": "owner",
+      "sha256": "2c4d15fdc9bb57f8f0db09bde0f125f26ccc3f026d81270adf93404906827c35"
+    },
+    {
+      "topic": "owner",
+      "role": 1,
+      "file": "c99faaa5.jpg",
+      "view": "车间外的桌面上放着钥匙和木件图纸",
+      "fact": "车间前的桌上，放着钥匙和图纸",
+      "motion": false,
+      "person": "none",
+      "sha256": "b5beeae076176537f2a4a06ea12d8b528574a140e2d4f746d0f58dd3767e20da"
+    },
+    {
+      "topic": "owner",
+      "role": 2,
+      "file": "f3265298.mp4",
+      "view": "手压砂块在木板表面来回移动",
+      "fact": "我把砂块放在样板上来回打磨",
+      "motion": true,
+      "person": "owner",
+      "sha256": "5078251584100d94b19ec3d15a6b3d597bdfb645b4d9fe866803d72f58d29e4b"
+    },
+    {
+      "topic": "opens",
+      "role": 0,
+      "file": "ac64ed2c.jpg",
+      "view": "从入口可以看到工作台和竖放的木板",
+      "fact": "进门就是工作台和木料架",
+      "motion": false,
+      "person": "none",
+      "sha256": "e18871e5f0c79657352ce6a7511e5c6197612777b1287b12a05ec2892487d598"
+    },
+    {
+      "topic": "opens",
+      "role": 1,
+      "file": "218dad42.jpg",
+      "view": "工具架上有手锯、锤子和砂块",
+      "fact": "手锯和砂块都在工具架上",
+      "motion": false,
+      "person": "none",
+      "sha256": "9d62e27b77d50805dc4d23e9b0f812a60d86a9e42c8f36b53e5f6b9bafeaf13e"
+    },
+    {
+      "topic": "opens",
+      "role": 2,
+      "file": "0a756288.jpg",
+      "view": "工作垫上放着卡尺和一块木板",
+      "fact": "卡尺和木板放在工作垫上",
+      "motion": false,
+      "person": "none",
+      "sha256": "d906c9ad948483ade8cb4178cb1ff7c903a432eb39bb1cb9afa0ce2f29f5f310"
+    },
+    {
+      "topic": "space",
+      "role": 0,
+      "file": "55b5966e.jpg",
+      "view": "黄线围出的通道前有黄黑色护栏",
+      "fact": "参观时要站在护栏外",
+      "motion": false,
+      "person": "none",
+      "sha256": "9ea527f5b0751512cc6f929cb0367833fa3d5cf644246e7b90ccdf721d76179d"
+    },
+    {
+      "topic": "space",
+      "role": 1,
+      "file": "9630d237.jpg",
+      "view": "护栏远处有工具架、工作台和成堆的木板",
+      "fact": "前方的工作台是加工木板的地方",
+      "motion": false,
+      "person": "none",
+      "sha256": "3297b119012d1480915aa288295dce1753be122372976b25d9a1fa3dd02e0a17"
+    },
+    {
+      "topic": "space",
+      "role": 2,
+      "file": "9eec879d.jpg",
+      "view": "架子上分层摆放不同深浅的木板",
+      "fact": "样板都在这排架子上",
+      "motion": false,
+      "person": "none",
+      "sha256": "ebf6c59c04481da9a0043948c1cdeb973e464a9679328a271d093cfba89b360d"
+    },
+    {
+      "topic": "quality",
+      "role": 0,
+      "file": "f140e1b113.mp4",
+      "view": "图纸上方的横向尺寸线从左到右高亮",
+      "fact": "核对板宽，先看图纸上标宽的位置",
+      "motion": true,
+      "person": "none",
+      "sha256": "f140e1b113bb90df347c95a55db2b2cc5ee48a7c31899d9fcc79cd7539326dde"
+    },
+    {
+      "topic": "quality",
+      "role": 1,
+      "file": "9649fdbe.mp4",
+      "view": "卡尺的活动量爪向木板右侧靠拢",
+      "fact": "再让卡尺的量爪贴住木板两边",
+      "motion": true,
+      "person": "none",
+      "sha256": "46cf68cd91a3c12d21525178edf37deb3a858a4b027ac8438dad6cb78207463e"
+    },
+    {
+      "topic": "quality",
+      "role": 2,
+      "file": "2bb14bb4dc.mp4",
+      "view": "卡尺旁，笔在横向标记对应的格子里作记录",
+      "fact": "在对应的格子里记录板宽",
+      "motion": true,
+      "person": "none",
+      "sha256": "2bb14bb4dc2453bff4c571b1dc35d0bd0f15cb122379643cd1e648a63166a2b5"
+    },
+    {
+      "topic": "sample",
+      "role": 0,
+      "file": "202eb2b1.jpg",
+      "view": "墙上有搁板，桌上有带尺寸线的矩形图纸",
+      "fact": "做搁板，先在图纸上标清长和宽",
+      "motion": false,
+      "person": "none",
+      "sha256": "dea96d22c171a739459ff45bebaa4f2fa93887ad3c8e0aa2940dddc522893c5a"
+    },
+    {
+      "topic": "sample",
+      "role": 1,
+      "file": "69311a8d.jpg",
+      "view": "木板边角呈圆弧，旁边放着砂块",
+      "fact": "样板的这个角做成了圆角",
+      "motion": false,
+      "person": "none",
+      "sha256": "970f36750be436fdd869cd3f96d8372728fdb4f670e38b9c7b03767e4d37b68b"
+    },
+    {
+      "topic": "sample",
+      "role": 2,
+      "file": "b5ae1c03.jpg",
+      "view": "圆角图纸和圆角木板样件上下排列",
+      "fact": "看样时，可以对着图纸看圆角",
+      "motion": false,
+      "person": "none",
+      "sha256": "acaa4f62665b4983c96518ec71d5775e53bbdd9a02e1ac2998e904bd44843c85"
+    },
+    {
+      "topic": "quote",
+      "role": 0,
+      "file": "92a6bee2c4.mp4",
+      "view": "三块板上方的表格里依次写下三道数量记号",
+      "fact": "询价清单里要写明需要几块板",
+      "motion": true,
+      "person": "none",
+      "sha256": "92a6bee2c40c4a54da32ec844f1de3ba2d2f77dd03b8b2e60ca047514f015c6a"
+    },
+    {
+      "topic": "quote",
+      "role": 1,
+      "file": "26db331e5b.mp4",
+      "view": "直尺横在三块木料上，三行色样旁分别记录规格",
+      "fact": "每种木料都要列明规格",
+      "motion": true,
+      "person": "none",
+      "sha256": "26db331e5b91fc10ba80207ca5d411ab8eaeddcddb689d22d98668b31d3b079f"
+    },
+    {
+      "topic": "quote",
+      "role": 2,
+      "file": "39e26503.jpg",
+      "view": "图纸旁边有计算器和木板",
+      "fact": "核价前还要确认图纸和数量",
+      "motion": false,
+      "person": "none",
+      "sha256": "d0f98072c15a711094889be8147faf6ce722c8d54df4acd0a3372023add2b7b0"
+    }
+  ]
+}

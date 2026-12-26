@@ -1,0 +1,19 @@
+dialog#folder-import{margin:auto;padding:22px 24px;border:none;width:min(620px,94vw);max-height:90dvh;overflow:auto;background:#fff;color:#192f29;border-radius:18px;box-shadow:0 25px 80px #061c1238;font-size:14px}
+#folder-import::backdrop{background:#0e271e77}
+#folder-import h2{font-size:21px;font-weight:650;margin:0 0 8px}
+#folder-import .folder-dest,#folder-import .folder-summary{font-weight:550;color:#144e40;overflow-wrap:anywhere;margin:6px 0 10px}
+#folder-import .folder-note{font-size:13px;color:#556962;line-height:1.7;margin:4px 0}
+#folder-import .folder-buttons,#folder-import .folder-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+#folder-import .folder-bar{justify-content:flex-start;margin:12px 0}
+#folder-import .folder-bar button{font-size:13px;padding:5px 12px;min-height:33px}
+#folder-import .folder-list{border:1px solid #dae2db;max-height:min(47dvh,460px);overflow:auto;overscroll-behavior:contain;border-radius:10px;margin:13px 0}
+#folder-import .folder-list p{padding:14px}
+#folder-import .folder-file{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(66px,29%);gap:8px;align-items:center;padding:11px;border-bottom:1px solid #e8ece8;line-height:1.5;cursor:pointer;font-size:14px}
+#folder-import .folder-file:last-child{border:0}
+#folder-import .folder-file input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:#155543}
+#folder-import .folder-path,#folder-import .folder-result{unicode-bidi:isolate;white-space:pre-wrap;overflow-wrap:anywhere}
+#folder-import .folder-result{font-size:12px;color:#155543;text-align:right}
+#folder-import .folder-skipped,#folder-import .folder-skipped .folder-result{color:#697169;background:#f5f7f4}
+#folder-import .folder-problem{color:#a54328}
+#folder-import button:disabled{cursor:default;opacity:.54}
+@media(max-width:560px){dialog#folder-import{padding:18px 14px}#folder-import .folder-file{grid-template-columns:18px minmax(0,1fr);gap:4px 10px}#folder-import .folder-result{grid-column:2;text-align:left}#folder-import .folder-result:empty{display:none}#folder-import .folder-buttons{gap:6px}#folder-import .folder-buttons .btn{padding:8px 12px}}
