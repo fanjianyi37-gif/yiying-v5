@@ -26,6 +26,29 @@ function parse(){
   const [page,id]=h.split('/')
   return {page:page||'home',id}
 }
+function filmView(data){
+  const f=data.film
+  const checks=(f.checks||[]).map(c=>`<p class="warnline">第 ${e(c.clip)} 句：${e(c.reason)}</p>`).join('') || '<p class="okline">没有发现字幕在说画面证明不了的事。请你再看一遍。</p>'
+  const lines=(data.clips||[]).map((c,i)=>`<div class="shot"><div><b>第 ${i+1} 句</b><p>${e(c.text||'（这句空着，因为没有依据）')}</p></div>
+    <button class="btn" data-act="edit-line" data-id="${i}">改这一句</button></div>`).join('')
+  return `<header class="top"><a class="brand" href="#/"><img src="/static/logo.svg" alt="">衣映</a>
+    <a class="back" href="#/g/${e(data.garment.id)}">回到这件衣服</a></header>
+    <main id="main" class="wrap">
+      <h1>${e(f.title)}</h1>
+      ${f.ai?'<p class="warnline">讲解由 AI 生成。没有生成一个穿着这件衣服的人。衣服画面是实拍。发布时请声明。</p>':''}
+      <video id="movie" src="${e(f.play)}" controls playsinline style="width:min(360px,100%);background:#142820;border-radius:12px"></video>
+      <p class="muted">请从头看到尾。没看完不能下载。</p>
+      <section class="panel"><h2>字幕核对</h2>${checks}${lines}</section>
+      <section class="panel"><h2>下载</h2>
+        <p>${e(data.notice)}</p>
+        <div class="row">
+          <a class="btn primary ${data.can_download?'':'disabled'}" id="dl" href="${data.can_download?'/api/boss/films/'+e(f.id)+'/package?download=true':'#'}">下载成片、字幕、封面和文案</a>
+          ${f.ai?'':`<button class="btn" data-act="human" data-id="${e(f.id)}">用数字人讲解</button>`}
+        </div>
+        <p class="muted">数字人只讲解，不穿这件衣服。衣服仍切实拍。</p>
+      </section>
+    </main>`
+}
 function go(hash){location.hash=hash}
 function mediaWord(g){
   if(g.videos)return g.videos+' 段视频'
@@ -83,9 +106,10 @@ function projectView(data){
         </div>`}
       </div></div>`).join('')
     :`<div class="empty">这件衣服还没有照片和视频。先按上面的单子去拍，拍完放进来。</div>`
-  const reasons=(data.reasons||[]).map((r,i)=>`<div class="reason"><b>${i+1}. ${e(r.text)}</b><p>${e(r.why||'')}</p></div>`).join('')
+  const reasons=(data.reasons||[]).map((r,i)=>`<div class="reason"><b>${i+1}. ${e(r.text)}</b><p>${e(r.why||'')}</p>
+      ${g.sample?'':`<button class="btn" data-act="make" data-id="${e(r.id)}">今天先证明这句</button>`}</div>`).join('')
   const shots=(data.sheet.shots||[]).map(s=>shotRow(s,g.sample)).join('')
-  const films=data.films.length?data.films.map(f=>`<p><b>${e(f.title)}</b>　${e(f.duration?Math.round(f.duration)+' 秒':'')}</p>`).join('')
+  const films=data.films.length?data.films.map(f=>`<p><a href="#/f/${e(f.id)}"><b>${e(f.title)}</b></a>　${e(f.duration?Math.round(f.duration)+' 秒':'')}${f.ai?' · 含 AI 讲解':''}</p>`).join('')
     :`<p class="muted">还没有做好的片子。</p>`
   return `<header class="top"><a class="brand" href="#/"><img src="/static/logo.svg" alt="">衣映</a>
     <a class="back" href="#/">今天卖哪件</a></header>
@@ -117,7 +141,15 @@ function projectView(data){
         <div id="phoneBox"></div>`}
         <div class="clips">${assets}</div>
       </section>
-      <section class="panel"><h2>做好的片子</h2>${films}</section>
+      <section class="panel" id="film"><h2>做好的片子</h2>
+        <p class="muted">先选今天要证明的那一句。一条片子只证明这一句。没有依据的话不会写进去。</p>
+        <div class="row">
+          <label>旁白 <select id="voice"><option value="none">仅字幕</option><option value="ting">本机旁白</option></select></label>
+          <label>配乐 <select id="music"><option value="none">先不配乐</option><option value="linen">午后漫步</option><option value="soda">晴天节拍</option></select></label>
+        </div>
+        <div id="jobBox"></div>
+        ${films}
+      </section>
       <p class="foot">资料保存在本机。软件不会替你发到平台。</p>
     </main>`
 }
@@ -169,6 +201,16 @@ async function draw(){
       root.innerHTML=projectView(data)
       document.title=data.garment.name+' · 衣映'
       window._boss=data
+    }else if(page==='f'&&id){
+      const data=await api('/api/boss/films/'+id)
+      root.innerHTML=filmView(data)
+      document.title=data.film.title+' · 衣映'
+      window._film=data
+      const movie=document.getElementById('movie')
+      movie?.addEventListener('ended',async()=>{
+        await api('/api/boss/films/'+id+'/watched',{})
+        await draw()
+      })
     }else{
       const data=await api('/api/boss')
       root.innerHTML=homeView(data)
@@ -197,6 +239,50 @@ document.addEventListener('click',async ev=>{
       const info=await api('/api/boss/garments/'+id+'/phone',{})
       const box=document.getElementById('phoneBox')
       if(box)box.innerHTML=`<p>用手机打开这个地址，或扫码：</p><p><a href="${e(info.url)}" target="_blank" rel="noreferrer">${e(info.url)}</a></p>${info.qr?`<img src="${e(info.qr)}" alt="手机传入二维码" width="180">`:''}<p class="muted">传完后回到这一页刷新。只在店里的 Wi-Fi 下使用。</p>`
+    }catch(err){toast(err.message,true)}
+    return
+  }
+  if(btn.dataset.act==='make'){
+    const voice=document.getElementById('voice')?.value||'none'
+    const music=document.getElementById('music')?.value||'none'
+    try{
+      const started=await api('/api/boss/garments/'+id+'/film',{reason:btn.dataset.id,voice,music})
+      const box=document.getElementById('jobBox')
+      if(box)box.innerHTML='<p>正在本机做片子…</p>'
+      for(let i=0;i<80;i++){
+        await new Promise(r=>setTimeout(r,800))
+        const job=await api('/api/boss/jobs/'+started.job.id)
+        if(job.status==='done'&&job.film){go('#/f/'+job.film.id);return}
+        if(job.status==='error')throw new Error(job.message||'片子没有做成。')
+      }
+      throw new Error('做片子的时间有点长，请稍后在成片里查看。')
+    }catch(err){toast(err.message,true)}
+    return
+  }
+  if(btn.dataset.act==='human'){
+    try{
+      const started=await api('/api/boss/films/'+btn.dataset.id+'/human',{})
+      toast(started.ai_notice||'正在做讲解版')
+      for(let i=0;i<80;i++){
+        await new Promise(r=>setTimeout(r,800))
+        const job=await api('/api/boss/jobs/'+started.job.id)
+        if(job.status==='done'&&job.film){go('#/f/'+job.film.id);return}
+        if(job.status==='error')throw new Error(job.message||'讲解版没有做成。')
+      }
+    }catch(err){toast(err.message,true)}
+    return
+  }
+  if(btn.dataset.act==='edit-line'){
+    const text=prompt('改这一句。没有依据的话不要写进去。', window._film?.clips?.[btn.dataset.id]?.text||'')
+    if(text==null)return
+    try{
+      const started=await api('/api/boss/films/'+parse().id+'/edit',{clip:Number(btn.dataset.id),text})
+      for(let i=0;i<80;i++){
+        await new Promise(r=>setTimeout(r,800))
+        const job=await api('/api/boss/jobs/'+started.job.id)
+        if(job.status==='done'&&job.film){go('#/f/'+job.film.id);return}
+        if(job.status==='error')throw new Error(job.message||'没有改成。')
+      }
     }catch(err){toast(err.message,true)}
     return
   }

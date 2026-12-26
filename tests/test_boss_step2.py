@@ -28,6 +28,7 @@ def make_video(folder, name, seconds=3):
     subprocess.run([
         tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y",
         "-f", "lavfi", "-i", f"color=c=0x355e4a:s=360x640:d={seconds}:r=24",
+        "-vf", "noise=alls=40:allf=t,drawbox=x=40:y=80:w=180:h=260:c=0xc4b49a:t=fill",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", str(path)
     ], check=True)
     return path

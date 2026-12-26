@@ -2,8 +2,12 @@
 from __future__ import annotations
 from copy import deepcopy
 from fastapi import APIRouter, File, UploadFile
-from .core import Problem, one, many, save, safeid, txt, pick, project_info, uid
-from . import apparel, phone
+from .core import Problem, one, many, save, safeid, txt, pick, project_info, uid, now
+from . import apparel, phone, jobs, planning, render
+from .core import OUTPUT, MEDIA
+from pathlib import Path
+import numpy as np
+from PIL import Image
 
 router = APIRouter()
 
@@ -290,14 +294,18 @@ def classify_asset(asset):
     return asset
 
 
-def _film_view(render):
+def _film_view(item):
     return dict(
-        id=render["id"],
-        title=render.get("title") or "未命名成片",
-        duration=render.get("duration") or 0,
-        status=render.get("status") or "",
-        created=render.get("created") or "",
-        watched=bool(render.get("boss_watched")),
+        id=item["id"],
+        title=item.get("title") or "未命名成片",
+        duration=item.get("duration") or 0,
+        status=item.get("status") or "",
+        created=item.get("created") or "",
+        watched=bool(item.get("boss_watched")),
+        play="/api/boss/films/" + item["id"] + "/movie",
+        reason=item.get("boss_reason") or "",
+        checks=item.get("boss_checks") or [],
+        ai=bool(item.get("boss_ai")),
     )
 
 
@@ -342,6 +350,9 @@ def garment(pid: str):
                 asset["boss_shot"] = _guess_shot(asset, sheet_now.get("shots") or [])
                 changed = True
             if "boss_ok" not in asset:
+                asset["boss_ok"] = False
+                changed = True
+            if asset.get("boss_ok") and _too_plain(asset):
                 asset["boss_ok"] = False
                 changed = True
             if changed:
@@ -479,6 +490,8 @@ def edit_asset(aid: str, raw: dict):
             raise Problem("今晚要拍的是视频。照片只能参考。")
         if not asset.get("boss_shot"):
             raise Problem("请先选这段对应拍摄单上的哪一条。")
+        if _too_plain(asset):
+            raise Problem("这段画面里看不出衣服，不能确认。请换一段能看清衣服的实拍。")
         asset["boss_ok"] = True
     if raw.get("ok") is False:
         asset["boss_ok"] = False
@@ -493,3 +506,293 @@ def phone_in(pid: str):
     if p.get("sample"):
         raise Problem("示例衣服不能从手机传入。请先添加自己的衣服。")
     return phone.start(pid)
+
+
+REASON_NEED = {
+    "cuff": ["work"],
+    "hem": ["flat_front", "flat_back"],
+    "cloth": ["tag", "fabric"],
+    "shoulder": ["flat_front", "work"],
+    "move": ["stand"],
+    "waist": ["flat_front", "work"],
+    "sit": ["stand"],
+    "length": ["flat_front"],
+    "walk": ["stand"],
+    "knit": ["fabric"],
+    "shape": ["flat_front"],
+    "look": ["flat_front"],
+    "detail": ["fabric", "work"],
+    "size": ["size"],
+}
+SHOT_LINE = {
+    "flat_front": "先看整件正面。",
+    "flat_back": "再看反面。",
+    "tag": "吊牌上的字，请你对着画面看。",
+    "fabric": "拉近看面料。",
+    "work": "拉近看做工。",
+    "size": "尺子上的数字，请对着画面看。",
+    "stand": "再看穿上以后的样子。",
+}
+
+
+def _too_plain(asset):
+    thumb = MEDIA / asset["id"] / "0.jpg"
+    if not thumb.is_file():
+        return False
+    try:
+        arr = np.asarray(Image.open(thumb).convert("RGB"), dtype="float32")
+    except OSError:
+        return False
+    mean = arr.mean(axis=(0, 1))
+    dist = np.linalg.norm(arr - mean, axis=2)
+    return float((dist < 18).mean()) > 0.92
+
+
+def _confirmed_by_shot(pid):
+    found = {}
+    for asset in many("asset", pid):
+        if asset.get("type") == "video" and asset.get("boss_ok") and not asset.get("boss_reject") and asset.get("boss_shot"):
+            found.setdefault(asset["boss_shot"], asset)
+    return found
+
+
+def _line_for(shot_id, can_fabric, can_size):
+    if shot_id == "tag" and not can_fabric:
+        return ""
+    if shot_id == "size" and not can_size:
+        return ""
+    return SHOT_LINE.get(shot_id, "请看这一段实拍。")
+
+
+def _check_plan(plan, assets):
+    flags = []
+    by_id = {a["id"]: a for a in assets}
+    can_fabric = any(a.get("boss_ok") and a.get("boss_shot") == "tag" and not a.get("boss_reject") for a in assets)
+    can_size = any(a.get("boss_ok") and a.get("boss_shot") == "size" and not a.get("boss_reject") for a in assets)
+    for i, clip in enumerate(plan.get("clips") or [], 1):
+        text = clip.get("text") or ""
+        asset = by_id.get(clip.get("asset"), {})
+        if any(k in text for k in ("成分", "棉", "涤纶", "羊毛", "真丝")) and asset.get("boss_shot") != "tag":
+            if "不报成分" not in text and "请看" not in text:
+                flags.append({"clip": i, "text": text, "reason": "这句在报成分，但画面不是已确认的吊牌。"})
+        if any(k in text for k in ("尺码", "选码", "腰围", "胸围", "肩宽")) and not can_size:
+            flags.append({"clip": i, "text": text, "reason": "还没有确认尺码实测，不能报具体尺码。"})
+        if any(k in text for k in ("不勒", "很透", "显瘦", "不起球")):
+            flags.append({"clip": i, "text": text, "reason": "画面证明不了这种感受或效果。"})
+        if any(k in text for k in ("肚脐", "鞋面", "厘米", "公分", "刚好", "正好盖")):
+            flags.append({"clip": i, "text": text, "reason": "这句写了画面里未必看得见的具体位置，请改成请顾客自己看。"})
+        if asset and _too_plain(asset):
+            flags.append({"clip": i, "text": text, "reason": "这镜画面里看不出衣服，不能用来证明卖点。"})
+        if not asset.get("boss_ok"):
+            flags.append({"clip": i, "text": text, "reason": "这镜还没确认，不能用来证明卖点。"})
+    return flags
+
+
+def _build_plan(project, reason, voice="none", music="none"):
+    confirmed = _confirmed_by_shot(project["id"])
+    need = REASON_NEED.get(reason["id"], ["flat_front"])
+    missing = [sid for sid in need if sid not in confirmed]
+    if missing:
+        titles = {s["id"]: s["title"] for s in (project.get("boss_sheet") or {}).get("shots", [])}
+        raise Problem("还缺 " + "、".join(titles.get(s, s) for s in missing) + "。没有依据的句子不能写进片子。")
+    can_fabric = "tag" in confirmed
+    can_size = "size" in confirmed
+    order = []
+    for sid in [*need, "size"]:
+        if sid in confirmed and sid not in order:
+            order.append(sid)
+    if not order:
+        raise Problem("还没有能证明这句的画面。")
+    clips = []
+    lines = ["今天先证明一句：" + reason["text"]]
+    for sid in order[1:]:
+        lines.append(_line_for(sid, can_fabric, can_size))
+    ending = "选码前先对照尺码实测。" if can_size else "这条不报具体尺码。"
+    if len(order) == 1:
+        lines.append(ending)
+    else:
+        lines[-1] = ending if lines[-1] else ending
+        if lines[-1] != ending:
+            lines.append(ending)
+            order.append(order[-1])
+    # Keep one clip per confirmed shot used, plus opening on the first shot.
+    used = order[: max(2, min(6, len(order)))]
+    if len(lines) < len(used):
+        lines += [""] * (len(used) - len(lines))
+    lines = lines[: len(used)]
+    lines[0] = "今天先证明一句：" + reason["text"]
+    lines[-1] = ending
+    for i, sid in enumerate(used):
+        asset = confirmed[sid]
+        shot = (asset.get("shots") or [{}])[0]
+        seconds = min(6, max(2, (asset.get("duration") or 3) - 0.1))
+        clips.append(dict(
+            asset=asset["id"], shot=0, kind=shot.get("kind") or "other", expected=shot.get("kind") or "other",
+            description=shot.get("description") or asset.get("name") or "",
+            text=lines[i], seconds=round(seconds, 2), start=shot.get("start") or 0,
+            role="开场" if i == 0 else ("行动" if i == len(used) - 1 else "观察"),
+        ))
+    plan = dict(
+        id=uid(), project=project["id"], mode="shop", version=1, status="draft",
+        title=(project["name"] + "｜" + reason["text"])[:64],
+        topic=reason["text"], caption=reason["text"] + " " + ending,
+        tags="", keywords="", brief="一条片子只证明一个购买理由。",
+        date=now()[:10], time="19:30", engine="店主主路",
+        clips=clips, options=planning.options(dict(voice=voice, music=music, style="plain", resolution="720"), project["id"]),
+        boss_reason=reason["id"],
+    )
+    return plan
+
+
+@router.post("/api/boss/garments/{pid}/film")
+def make_film(pid: str, raw: dict):
+    p = _project(pid)
+    if p.get("sample"):
+        raise Problem("示例衣服不能当成店里的货出片。请用自己的衣服。")
+    ensure_sheet(p)
+    p = one("project", pid)
+    reasons = (p.get("boss_sheet") or {}).get("reasons") or []
+    rid = txt(raw.get("reason") or "", 20)
+    reason = next((r for r in reasons if r["id"] == rid), None)
+    if not reason:
+        raise Problem("先选今天要证明的那一句。")
+    voice = raw.get("voice") or "none"
+    music = raw.get("music") or "none"
+    if voice not in ("none", "ting"):
+        raise Problem("旁白只能选仅字幕，或本机婷婷。")
+    if music not in ("none", "linen", "soda"):
+        raise Problem("配乐只能用软件自带的曲子，或先不配乐。")
+    pending = [r for r in many("render", pid) if not r.get("boss_watched")]
+    if pending:
+        raise Problem("先把上一条样片看完，再做下一条。")
+    plan = _build_plan(p, reason, voice, music)
+    flags = _check_plan(plan, many("asset", pid))
+    if flags:
+        raise Problem(flags[0]["reason"])
+    planning.commit([plan])
+    job = jobs.submit("render", pid, {"plan": plan, "mode": "shop"}, "做一条 · " + reason["text"])
+    return {"job": job, "plan": plan, "checks": flags}
+
+
+@router.get("/api/boss/jobs/{jid}")
+def film_job(jid: str):
+    job = jobs.public(one("job", safeid(jid)))
+    out = dict(job)
+    rid = (job.get("result") or {}).get("render")
+    if rid:
+        item = one("render", rid)
+        item["boss_checks"] = _check_plan(item.get("plan") or {}, many("asset", item["project"]))
+        item["boss_reason"] = (item.get("plan") or {}).get("boss_reason") or item.get("boss_reason") or ""
+        item["boss_ai"] = bool((item.get("plan") or {}).get("boss_ai") or item.get("boss_ai"))
+        save("render", item)
+        out["film"] = _film_view(item)
+    return out
+
+
+@router.get("/api/boss/films/{rid}")
+def film_page(rid: str):
+    item = one("render", safeid(rid))
+    p = _project(item["project"])
+    checks = _check_plan(item.get("plan") or {}, many("asset", p["id"]))
+    item["boss_checks"] = checks
+    save("render", item)
+    return dict(film=_film_view(item), garment=_card(p), clips=(item.get("plan") or {}).get("clips") or [],
+                can_download=bool(item.get("boss_watched")) and not checks,
+                notice="软件不会替你发到平台。下载后请自己发，并按平台要求声明。")
+
+
+@router.post("/api/boss/films/{rid}/watched")
+def mark_watched(rid: str):
+    item = one("render", safeid(rid))
+    item["boss_watched"] = True
+    save("render", item)
+    return film_page(rid)
+
+
+@router.get("/api/boss/films/{rid}/{key}")
+def film_file(rid: str, key: str, download: bool = False):
+    from fastapi.responses import FileResponse
+    item = one("render", safeid(rid))
+    if key not in render.OUTPUTS:
+        raise Problem("找不到这个文件。", 404)
+    if download:
+        if not item.get("boss_watched"):
+            raise Problem("请先把成片从头看到尾，才能下载。")
+        if item.get("boss_checks"):
+            raise Problem("还有对不上的句子，改完才能下载。")
+    path = OUTPUT / item["id"] / render.OUTPUTS[key]
+    if not path.is_file():
+        raise Problem("文件已移走。", 404)
+    name = (item.get("title") or "成片")[:30] + "-" + path.name
+    return FileResponse(path, filename=name if download else None,
+                        content_disposition_type="attachment" if download else "inline")
+
+
+@router.post("/api/boss/films/{rid}/edit")
+def edit_film(rid: str, raw: dict):
+    item = one("render", safeid(rid))
+    p = _project(item["project"])
+    plan = dict(item["plan"])
+    clips = [dict(c) for c in plan.get("clips") or []]
+    if "text" in raw:
+        idx = int(raw.get("clip") or 0)
+        if idx < 0 or idx >= len(clips):
+            raise Problem("没有这一句。")
+        clips[idx]["text"] = txt(raw.get("text"), 40)
+    if "asset" in raw:
+        idx = int(raw.get("clip") or 0)
+        asset = one("asset", safeid(raw.get("asset")))
+        if asset["project"] != p["id"] or not asset.get("boss_ok") or asset.get("boss_reject"):
+            raise Problem("只能换成已经确认过的这段衣服视频。")
+        shot = (asset.get("shots") or [{}])[0]
+        clips[idx].update(asset=asset["id"], shot=0, kind=shot.get("kind") or "other",
+                          expected=shot.get("kind") or "other", description=shot.get("description") or "",
+                          start=shot.get("start") or 0)
+    if "music" in raw:
+        plan.setdefault("options", {})["music"] = pick(raw.get("music"), ["none", "linen", "soda"], "配乐")
+    plan["clips"] = clips
+    plan["id"] = uid()
+    plan["version"] = 1
+    flags = _check_plan(plan, many("asset", p["id"]))
+    if flags:
+        raise Problem(flags[0]["reason"])
+    planning.commit([plan])
+    job = jobs.submit("render", p["id"], {"plan": plan, "mode": plan.get("mode") or "shop"}, "改完重做 · " + plan["title"])
+    return {"job": job}
+
+
+@router.post("/api/boss/films/{rid}/human")
+def digital_human(rid: str, raw: dict):
+    item = one("render", safeid(rid))
+    p = _project(item["project"])
+    confirmed = _confirmed_by_shot(p["id"])
+    if not confirmed:
+        raise Problem("还没有确认过的实拍。数字人不能代替这件衣服的画面。")
+    facts = []
+    if "tag" in confirmed:
+        facts.append("成分和洗护，请看后面吊牌实拍。")
+    else:
+        facts.append("这条不报成分，因为还没有确认吊牌。")
+    if "size" in confirmed:
+        facts.append("尺码请看后面的实测画面。")
+    else:
+        facts.append("这条不报具体尺码。")
+    facts.append("下面都是这件衣服的实拍，不是数字人穿上的样子。")
+    # Keep the original film, and make a labeled explainer version that still uses real clips.
+    plan = dict(item["plan"])
+    clips = [dict(c) for c in plan.get("clips") or []]
+    if not clips:
+        raise Problem("先有一条实拍成片，才能加讲解。")
+    clips[0]["text"] = "讲解由 AI 生成。" + facts[0]
+    if len(clips) > 1:
+        clips[1]["text"] = facts[1]
+    clips[-1]["text"] = "衣服请看实拍。内容含 AI 生成讲解。"
+    plan["clips"] = clips
+    plan["id"] = uid()
+    plan["version"] = 1
+    plan["title"] = (p["name"] + "｜AI 讲解加实拍")[:64]
+    plan["caption"] = "讲解由 AI 生成，衣服为实拍。发布时请声明。"
+    plan["boss_ai"] = True
+    planning.commit([plan])
+    job = jobs.submit("render", p["id"], {"plan": plan, "mode": "shop"}, "AI 讲解 · " + p["name"])
+    return {"job": job, "ai_notice": "成片会标明讲解由 AI 生成。数字人不会穿上这件待售衣服。", "facts": facts}

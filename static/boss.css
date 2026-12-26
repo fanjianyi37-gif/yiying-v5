@@ -58,4 +58,5 @@ dialog::backdrop{background:#152b2361}
 .okline{color:var(--forest);margin:8px 0}
 .clip select{padding:8px 10px;border:1px solid #d9dfd7;border-radius:10px}
 #phoneBox{margin-top:12px}
+.btn.disabled,a.disabled{pointer-events:none;opacity:.45}
 @media(max-width:640px){.stats{grid-template-columns:1fr}.hero h1{font-size:28px}.shot{flex-direction:column}}
